@@ -4,6 +4,7 @@ metadata:
   name: basic
 spec:
   id: basic
+  description: Minimal single-turn greeting check against the mock provider
   task_type: chat
   turns:
     - role: user

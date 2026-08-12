@@ -31,7 +31,6 @@ spec:
   judges:
     - name: security-judge
       provider: mock-judge
-      model: mock-model
   judge_defaults:
     prompt: judge-security
 

@@ -1,3 +1,5 @@
-responses:
-  - role: assistant
-    content: {{ .greeting }}
+defaultResponse: "{{ .greeting }}"
+scenarios:
+  basic:
+    turns:
+      1: "{{ .greeting }}"
