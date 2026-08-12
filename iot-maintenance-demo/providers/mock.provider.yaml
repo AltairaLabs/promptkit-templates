@@ -11,4 +11,4 @@ spec:
     max_tokens: 500
     top_p: 1.0
   additional_config:
-    mock_config: {{ .project_name }}/prompts/mock-tool-scenarios.yaml
+    mock_config: prompts/mock-tool-scenarios.yaml

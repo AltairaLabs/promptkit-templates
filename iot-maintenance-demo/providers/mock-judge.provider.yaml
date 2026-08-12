@@ -11,4 +11,4 @@ spec:
     max_tokens: 200
     top_p: 1.0
   additional_config:
-    mock_config: {{ .project_name }}/providers/responses/mock-judge.yaml
+    mock_config: providers/responses/mock-judge.yaml

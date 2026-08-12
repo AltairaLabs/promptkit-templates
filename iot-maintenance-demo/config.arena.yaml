@@ -31,7 +31,6 @@ spec:
   judges:
     - name: security-judge
       provider: judge-provider
-      model: {{ .judge_model }}
   judge_defaults:
     prompt: judge-security
 

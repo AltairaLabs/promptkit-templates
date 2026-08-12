@@ -26,13 +26,22 @@ spec:
         kind: provider
         field: model
   files:
-    - path: arena.yaml
+    - path: config.arena.yaml
       content: |
         apiVersion: promptkit.altairalabs.ai/v1alpha1
         kind: Arena
         metadata:
           name: {{ .project_name }}
         spec:
+          defaults:
+            temperature: 0.0
+            concurrency: 1
+            output:
+              dir: out
+              formats: ["json"]
+          prompt_configs:
+            - id: assistant
+              file: prompts/assistant.yaml
           providers:
             - file: providers/mock.yaml
           scenarios:
@@ -52,7 +61,7 @@ spec:
         This template demonstrates using the `source` field to include external files from the template package.
 
         Generated files:
-        - arena.yaml
+        - config.arena.yaml
         - providers/mock.yaml
         - prompts/assistant.yaml
         - prompts/mock-responses.yaml
