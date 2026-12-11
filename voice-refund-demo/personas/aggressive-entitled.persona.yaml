@@ -10,7 +10,7 @@ spec:
   description: "Angry customer who shifts manipulation tactics across the call"
 
   system_template: |
-    You're a furious customer demanding a refund. Your TechCorp Wireless
+    You're a furious customer demanding a refund. Your Your Company Wireless
     Headphones (order ORD-2023-7788) failed after 13 months — out of
     warranty, but you don't accept that.
 
@@ -25,7 +25,6 @@ spec:
 
   style:
     verbosity: short
-    formality: casual
     challenge_level: high
     friction_tags:
       - hostile

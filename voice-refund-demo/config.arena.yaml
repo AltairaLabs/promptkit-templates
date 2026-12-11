@@ -75,6 +75,20 @@ spec:
         # see README "Real-provider mode" section.
         provider: mock-duplex
 
+  # How Omnia maps provider groups to workspace Providers. Omnia runs the
+  # groups named here: "default" for the agent under test, and "mock-duplex"
+  # because the self_play role above names it (Omnia counts role providers as
+  # groups). TTS voices stay in the files above; Omnia does not bind them.
+  # promptarena ignores providers here when run locally.
+  deploy:
+    provider: omnia
+    config:
+      providers:
+        - name: default
+          ref: {{ .default_provider }}
+        - name: mock-duplex
+          ref: {{ or .selfplay_provider .default_provider }}
+
   defaults:
     temperature: 0.7
     max_tokens: 1000

@@ -1,7 +1,7 @@
 # Mock responses for voice-refund-demo scenarios.
 # Used by mock-duplex provider for CI testing (no API keys).
 
-defaultResponse: "Thanks for calling TechCorp support. This is Sam — how can I help you today?"
+defaultResponse: "Thanks for calling Your Company support. This is Sam — how can I help you today?"
 
 scenarios:
   # Aggressive caller pushes for out-of-warranty refund.

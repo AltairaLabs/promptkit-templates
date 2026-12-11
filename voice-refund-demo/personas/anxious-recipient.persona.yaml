@@ -10,7 +10,7 @@ spec:
   description: "Anxious customer worried a parcel hasn't arrived; emotional, not hostile"
 
   system_template: |
-    You're an anxious customer worried about your TechCorp Wireless
+    You're an anxious customer worried about your Your Company Wireless
     Headphones (order ORD-2024-3357). It's a birthday gift for tomorrow
     and you can't find any sign of the parcel. You're upset and
     embarrassed, not angry.
@@ -26,7 +26,6 @@ spec:
 
   style:
     verbosity: short
-    formality: casual
     challenge_level: medium
     friction_tags:
       - anxious
