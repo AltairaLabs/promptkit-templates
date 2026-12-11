@@ -5,7 +5,7 @@ metadata:
 spec:
   id: mock
   type: mock
-  model: {{ .model }}
+  model: {{ or .model "mock-model" }}
   defaults:
     temperature: 0.0
     top_p: 1.0
