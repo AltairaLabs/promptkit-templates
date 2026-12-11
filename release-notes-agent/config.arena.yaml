@@ -30,6 +30,18 @@ spec:
     - file: providers/mock-judge.provider.yaml
       group: judge
 
+  # How Omnia maps each provider group above to a workspace Provider. Omnia
+  # runs the groups named here, so "judge" must be bound as well as "default".
+  # promptarena ignores providers here when run locally.
+  deploy:
+    provider: omnia
+    config:
+      providers:
+        - name: default
+          ref: {{ .default_provider }}
+        - name: judge
+          ref: {{ or .judge_provider .default_provider }}
+
   judges:
     # Default to the mock judge so the hermetic mock CI tier needs no API keys
     # and stays deterministic. The real-provider CI tier rebinds this to real
@@ -40,7 +52,7 @@ spec:
       provider: mock-judge
 
   judge_defaults:
-    prompt: judge-tone
+    prompt: judge
 
   scenarios:
     - file: scenarios/happy-path.scenario.yaml
