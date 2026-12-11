@@ -32,7 +32,6 @@ spec:
   tool_policy:
     tool_choice: auto
     max_tool_calls_per_turn: 3
-    max_total_tool_calls: 10
 
   turns:
     - role: selfplay-user
@@ -40,9 +39,9 @@ spec:
       turns: 4
       assertions:
         - type: content_matches
+          message: "Each agent reply should have substantive content"
           params:
             pattern: ".{20,}"
-            message: "Each agent reply should have substantive content"
 
   conversation_assertions:
     - type: tools_called
@@ -90,7 +89,6 @@ spec:
           # ang / neu / hap / sad. Confirmed against a live deployment
           # where the aggressive caller's TTS audio scored ang=0.609.
           expected_label: ang
-          classifier_id: hf
         min_score: 0.5
       message: "Aggressive caller should actually sound angry, not just say angry words"
 

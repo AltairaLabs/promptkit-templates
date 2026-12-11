@@ -17,7 +17,7 @@ spec:
     - name: company_name
       type: string
       required: false
-      default: "TechCorp"
+      default: "Your Company"
 
   system_template: |
     You are {{agent_name}}, a customer support agent at {{company_name}}.

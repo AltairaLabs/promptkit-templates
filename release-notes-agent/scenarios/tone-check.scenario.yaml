@@ -23,38 +23,42 @@ spec:
       assertions:
         # Structural — each expected section header is present.
         - type: content_matches
+          message: "Output must include a '## Breaking Changes' section."
           params:
             pattern: "## Breaking Changes"
-            message: "Output must include a '## Breaking Changes' section."
         - type: content_matches
+          message: "Output must include a '## Features' section."
           params:
             pattern: "## Features"
-            message: "Output must include a '## Features' section."
         - type: content_matches
+          message: "Output must include a '## Bug Fixes' section."
           params:
             pattern: "## Bug Fixes"
-            message: "Output must include a '## Bug Fixes' section."
 
         # Coverage — every input id appears in the output.
         - type: content_matches
-          params: { pattern: "`abc1234`", message: "Feature abc1234 must be referenced." }
+          message: "Feature abc1234 must be referenced."
+          params: { pattern: "`abc1234`" }
         - type: content_matches
-          params: { pattern: "`def5678`", message: "Fix def5678 must be referenced." }
+          message: "Fix def5678 must be referenced."
+          params: { pattern: "`def5678`" }
         - type: content_matches
-          params: { pattern: "`ghi9012`", message: "Breaking change ghi9012 must be referenced." }
+          message: "Breaking change ghi9012 must be referenced."
+          params: { pattern: "`ghi9012`" }
         - type: content_matches
-          params: { pattern: "`jkl3456`", message: "Fix jkl3456 must be referenced." }
+          message: "Fix jkl3456 must be referenced."
+          params: { pattern: "`jkl3456`" }
         - type: content_matches
-          params: { pattern: "`mno7890`", message: "Feature mno7890 must be referenced." }
+          message: "Feature mno7890 must be referenced."
+          params: { pattern: "`mno7890`" }
 
         # Tone — no shouty punctuation. (Emoji rejection is handled by the
         # `banned_words` validator on prompts/compose.yaml — Go's regexp
         # package is RE2 and doesn't support negative lookaheads.)
         - type: content_matches
+          message: "Output must not contain exclamation marks."
           params:
             pattern: "^[^!]*$"
-            flags: "s"
-            message: "Output must not contain exclamation marks."
 
         # Tone — LLM-judge backstop for drift the regex won't catch.
         - type: assertion
@@ -67,5 +71,4 @@ spec:
                 changelog? Score low if it is casual, jokey, marketing-toned,
                 uses emoji, or addresses the reader directly with hype.
               judge: tone-judge
-              prompt: judge-tone
             min_score: 0.7

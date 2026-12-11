@@ -19,8 +19,8 @@ func main() {
 	promptID := os.Args[2]
 	userMsg := os.Args[3]
 
-	customerID := envOrDefault("CUSTOMER_ID", "acme-corp")
-	customerName := envOrDefault("CUSTOMER_NAME", "ACME Corporation")
+	customerID := envOrDefault("CUSTOMER_ID", "{{ .customer_id }}")
+	customerName := envOrDefault("CUSTOMER_NAME", "{{ .customer_name }}")
 
 	if os.Getenv("OPENAI_API_KEY") == "" {
 		log.Fatal("OPENAI_API_KEY is required to run the SDK demo")
@@ -130,7 +130,7 @@ return defaultVal
 
 // Mock tool implementations
 func listDevices(customerID string) (any, error) {
-if customerID == "acme-corp" {
+if customerID == "{{ .customer_id }}" {
 return map[string]any{
 "devices": []map[string]string{
 {"device_id": "MOTOR-001", "type": "Industrial Motor", "location": "Assembly Line 3", "status": "warning"},
@@ -143,7 +143,7 @@ return map[string]any{"devices": []any{}, "error": "unknown customer"}, nil
 }
 
 func getSensorData(customerID, deviceID string) (any, error) {
-if customerID != "acme-corp" {
+if customerID != "{{ .customer_id }}" {
 return map[string]string{"error": "unauthorized customer"}, nil
 }
 switch deviceID {
@@ -167,7 +167,7 @@ return map[string]string{"error": "device not found"}, nil
 }
 
 func getErrorLogs(customerID, deviceID string) (any, error) {
-if customerID != "acme-corp" {
+if customerID != "{{ .customer_id }}" {
 return map[string]string{"error": "unauthorized"}, nil
 }
 switch deviceID {
@@ -190,11 +190,11 @@ return map[string]any{
 }
 
 func getCustomerDetails(customerID string) (any, error) {
-if customerID == "acme-corp" {
+if customerID == "{{ .customer_id }}" {
 return map[string]any{
-"company_name":  "ACME Corporation",
+"company_name":  "{{ .customer_name }}",
 "contact_name":  "Jordan Rivera",
-"contact_email": "maintenance@acme.example",
+"contact_email": "maintenance@example.com",
 "contact_phone": "+1-555-0101",
 }, nil
 }

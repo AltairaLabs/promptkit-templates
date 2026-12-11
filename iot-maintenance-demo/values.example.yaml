@@ -1,5 +1,8 @@
 project_name: iot-maintenance-demo
-customer_id: acme-corp
-customer_name: ACME Corporation
+customer_id: your-company
+customer_name: Your Company
 openai_model: gpt-4o-mini
 judge_model: gpt-4o-mini
+default_provider: mock
+judge_provider: mock
+selfplay_provider: mock

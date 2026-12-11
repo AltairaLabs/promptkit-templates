@@ -1,5 +1,5 @@
-defaultResponse: "{{ .greeting }}"
+defaultResponse: "{{ or .greeting "Hello!" }}"
 scenarios:
   basic:
     turns:
-      1: "{{ .greeting }}"
+      1: "{{ or .greeting "Hello!" }}"

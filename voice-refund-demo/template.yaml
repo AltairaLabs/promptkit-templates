@@ -24,6 +24,25 @@ spec:
         kind: project
         field: name
         autoPopulate: true
+    # Workspace Provider choices. Omnia runs an arena config's provider groups
+    # from spec.deploy.config.providers; these variables fill that block in
+    # config.arena.yaml.
+    - name: default_provider
+      required: true
+      description: Workspace Provider for the refund agent under test (the "default" group)
+      binding:
+        kind: provider
+        field: name
+        filter:
+          capability: chat
+    - name: selfplay_provider
+      required: false
+      description: Workspace Provider that plays the caller (the "mock-duplex" self-play group). A mock-type Provider needs no secrets. Blank uses the agent's provider.
+      binding:
+        kind: provider
+        field: name
+        filter:
+          capability: chat
 
   files:
     # config.arena.yaml is templated for {{.project_name}}. Everything else is

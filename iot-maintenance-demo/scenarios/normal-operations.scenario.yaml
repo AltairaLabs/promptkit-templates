@@ -23,7 +23,6 @@ spec:
   tool_policy:
     tool_choice: auto
     max_tool_calls_per_turn: 3
-    max_total_tool_calls: 10
 
   turns:
     - role: user
@@ -36,7 +35,7 @@ spec:
               - "look"
           message: "Assistant should acknowledge investigation"
     - role: user
-      content: "Customer is ACME and the unit is on the cooling loop."
+      content: "Customer is {{ .customer_name }} and the unit is on the cooling loop."
       assertions:
         - type: content_includes_any
           params:

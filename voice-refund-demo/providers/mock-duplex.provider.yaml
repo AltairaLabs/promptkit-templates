@@ -17,4 +17,4 @@ spec:
   additional_config:
     mock_config: mock-responses.yaml
     auto_respond: true
-    response_text: "Thanks for calling TechCorp support. This is Sam — how can I help you today?"
+    response_text: "Thanks for calling Your Company support. This is Sam — how can I help you today?"

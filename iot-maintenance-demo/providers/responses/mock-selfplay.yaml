@@ -20,7 +20,7 @@ scenarios:
       1:
         response: "We have warning lights on the control panel. Can you check what's wrong?"
       2:
-        response: "The line slowed down after startup. Any device in ACME showing issues?"
+        response: "The line slowed down after startup. Any device in {{ .customer_name }} showing issues?"
       3:
         response: "I hear a hum near assembly line 3. Can you see telemetry for MOTOR-001?"
       4:
@@ -29,4 +29,4 @@ scenarios:
         response: "Got it, that's really helpful. We'll reduce load and get the team ready for maintenance."
 
 # Default fallback
-default_response: "Please proceed with the planned scenario dialogue."
+defaultResponse: "Please proceed with the planned scenario dialogue."

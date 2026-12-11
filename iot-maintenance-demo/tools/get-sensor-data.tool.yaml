@@ -33,11 +33,11 @@ spec:
   mode: mock
   timeout_ms: 1000
   mock_template: |
-    {{ "{{if and (eq .customer_id \"acme-corp\") (eq .device_id \"MOTOR-001\")}}" }}
+    {{ "{{if and (eq .customer_id \"" }}{{ .customer_id }}{{ "\") (eq .device_id \"MOTOR-001\")}}" }}
     {"temperature": 85, "vibration": 2.3, "pressure": 45, "status": "warning", "message": "Elevated temperature detected - check cooling fan"}
-    {{ "{{else if and (eq .customer_id \"acme-corp\") (eq .device_id \"PUMP-002\")}}" }}
+    {{ "{{else if and (eq .customer_id \"" }}{{ .customer_id }}{{ "\") (eq .device_id \"PUMP-002\")}}" }}
     {"temperature": 120, "vibration": 8.7, "pressure": 12, "status": "critical", "message": "Bearing failure imminent - excessive vibration detected"}
-    {{ "{{else if and (eq .customer_id \"acme-corp\") (eq .device_id \"CONVEYOR-003\")}}" }}
+    {{ "{{else if and (eq .customer_id \"" }}{{ .customer_id }}{{ "\") (eq .device_id \"CONVEYOR-003\")}}" }}
     {"temperature": 45, "vibration": 0.8, "pressure": 30, "status": "ok", "message": "All readings nominal"}
     {{ "{{else}}" }}
     {"error": "Device not found or not authorized for this customer"}

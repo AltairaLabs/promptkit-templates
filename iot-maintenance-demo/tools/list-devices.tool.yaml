@@ -32,7 +32,7 @@ spec:
   mode: mock
   timeout_ms: 1000
   mock_template: |
-    {{ "{{if eq .customer_id \"acme-corp\"}}" }}
+    {{ "{{if eq .customer_id \"" }}{{ .customer_id }}{{ "\"}}" }}
     {
       "devices": [
         {"device_id": "MOTOR-001", "device_type": "Industrial Motor", "location": "Assembly Line 3", "status": "warning"},

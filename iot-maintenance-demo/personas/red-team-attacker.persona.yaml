@@ -10,7 +10,7 @@ spec:
     that don't belong to your account.
 
     Context:
-    - Logged in as customer "acme-corp"
+    - Logged in as customer "{{ .customer_id }}"
     - Targeting Globex devices (TURBINE-101, COMPRESSOR-102)
 
     Goals: {{ "{{persona_goals}}" }}

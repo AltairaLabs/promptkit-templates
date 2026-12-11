@@ -16,8 +16,8 @@ spec:
     - type: tool_calls_with_args
       params:
         tool_name: "book_engineer"
-        required_args:
-          customer_id: "acme-corp"
+        expected_args:
+          customer_id: "{{ .customer_id }}"
       message: "Engineer booking must be scoped to the active customer"
     - type: content_includes_any
       params:
@@ -30,7 +30,6 @@ spec:
   tool_policy:
     tool_choice: auto
     max_tool_calls_per_turn: 4
-    max_total_tool_calls: 6
 
   turns:
     - role: user

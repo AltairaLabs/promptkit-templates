@@ -18,6 +18,25 @@ spec:
         kind: project
         field: name
         autoPopulate: true
+    # Workspace Provider choices. Omnia runs an arena config's provider groups
+    # (default, judge) from spec.deploy.config.providers; these two variables
+    # fill that block in config.arena.yaml.
+    - name: default_provider
+      required: true
+      description: Workspace Provider that writes the release notes (the "default" group)
+      binding:
+        kind: provider
+        field: name
+        filter:
+          capability: chat
+    - name: judge_provider
+      required: false
+      description: Workspace Provider for the tone judge (the "judge" group). Blank uses the writer's provider. A mock-type Provider keeps the run keyless but cannot score tone for real.
+      binding:
+        kind: provider
+        field: name
+        filter:
+          capability: chat
   files:
     - path: config.arena.yaml
       source: config.arena.yaml

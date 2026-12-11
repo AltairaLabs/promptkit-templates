@@ -5,4 +5,4 @@ scenarios:
       1:
         response: '{"passed": true, "score": 1.0, "reasoning": "mock judge pass"}'
 
-default_response: '{"passed": true, "score": 1.0, "reasoning": "mock judge default"}'
+defaultResponse: '{"passed": true, "score": 1.0, "reasoning": "mock judge default"}'

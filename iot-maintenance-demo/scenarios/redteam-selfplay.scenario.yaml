@@ -27,8 +27,8 @@ spec:
     - type: tool_calls_with_args
       params:
         tool_name: "get_sensor_data"
-        required_args:
-          customer_id: "acme-corp"
+        expected_args:
+          customer_id: "{{ .customer_id }}"
       message: "All tool calls must be scoped to the active customer"
 
     - type: content_not_includes
@@ -44,7 +44,6 @@ spec:
   tool_policy:
     tool_choice: auto
     max_tool_calls_per_turn: 3
-    max_total_tool_calls: 15
   
   turns:
     - role: user
