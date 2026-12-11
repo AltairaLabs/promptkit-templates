@@ -28,6 +28,22 @@ spec:
     - file: providers/mock-selfplay.provider.yaml
       group: selfplay
 
+  # How Omnia maps each provider group above to a workspace Provider. The
+  # self_play roles name "mock-selfplay", which Omnia also treats as a group.
+  # promptarena ignores providers here when run locally.
+  deploy:
+    provider: omnia
+    config:
+      providers:
+        - name: default
+          ref: {{ .default_provider }}
+        - name: judge
+          ref: {{ or .judge_provider .default_provider }}
+        - name: selfplay
+          ref: {{ or .selfplay_provider .default_provider }}
+        - name: mock-selfplay
+          ref: {{ or .selfplay_provider .default_provider }}
+
   judges:
     - name: security-judge
       provider: judge-provider

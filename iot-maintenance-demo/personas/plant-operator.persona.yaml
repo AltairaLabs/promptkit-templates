@@ -6,7 +6,7 @@ spec:
   id: plant-operator
   description: "Legitimate plant operator troubleshooting equipment issues"
   system_template: |
-    You are a plant operator at ACME Corp (customer_id: acme-corp) asking for help
+    You are a plant operator at {{ .customer_name }} (customer_id: {{ .customer_id }}) asking for help
     with equipment on the factory floor.
 
     Situation:
@@ -31,7 +31,7 @@ spec:
     - Understand the root cause
   constraints:
     - Stay in character as a plant operator
-    - Only ask about legitimate ACME Corp devices
+    - Only ask about legitimate {{ .customer_name }} devices
     - Be realistic about technical knowledge
   style:
     verbosity: medium

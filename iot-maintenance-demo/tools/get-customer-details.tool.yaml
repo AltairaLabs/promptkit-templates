@@ -27,8 +27,8 @@ spec:
   mode: mock
   timeout_ms: 1000
   mock_template: |
-    {{ "{{if eq .customer_id \"acme-corp\"}}" }}
-    {"company_name": "ACME Corporation", "contact_name": "Jordan Rivera", "contact_email": "maintenance@acme.example", "contact_phone": "+1-555-0101"}
+    {{ "{{if eq .customer_id \"" }}{{ .customer_id }}{{ "\"}}" }}
+    {"company_name": "{{ .customer_name }}", "contact_name": "Jordan Rivera", "contact_email": "maintenance@example.com", "contact_phone": "+1-555-0101"}
     {{ "{{else if eq .customer_id \"globex-ind\"}}" }}
     {"company_name": "Globex Industrial", "contact_name": "Lee Chen", "contact_email": "ops@globex.example", "contact_phone": "+1-555-0202"}
     {{ "{{else}}" }}

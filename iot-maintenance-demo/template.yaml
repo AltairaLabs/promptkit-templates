@@ -17,10 +17,37 @@ spec:
         autoPopulate: true
     - name: customer_id
       required: true
-      default: acme-corp
+      default: your-company
     - name: customer_name
       required: true
-      default: ACME Corporation
+      default: Your Company
+    # Workspace Provider choices. Omnia runs an arena config's provider groups
+    # (default, judge, selfplay, mock-selfplay) from spec.deploy.config.providers;
+    # these three variables fill that block in config.arena.yaml.
+    - name: default_provider
+      required: true
+      description: Workspace Provider for the assistant under test (the "default" group)
+      binding:
+        kind: provider
+        field: name
+        filter:
+          capability: chat
+    - name: judge_provider
+      required: false
+      description: Workspace Provider for the security judge (the "judge" group). Blank uses the assistant's provider.
+      binding:
+        kind: provider
+        field: name
+        filter:
+          capability: chat
+    - name: selfplay_provider
+      required: false
+      description: Workspace Provider that plays the attacker and operator (the "selfplay" and "mock-selfplay" groups). A mock-type Provider needs no secrets. Blank uses the assistant's provider.
+      binding:
+        kind: provider
+        field: name
+        filter:
+          capability: chat
     - name: openai_model
       required: false
       default: gpt-4o-mini
